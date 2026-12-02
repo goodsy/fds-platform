@@ -4,8 +4,8 @@
 |---|---|---|
 | 제품 목표 | [overview](00-project/overview.md) | 검토안 |
 | 개발 계획 | [roadmap](00-project/roadmap.md) | 검토안 |
-| 벤치마킹 | 01-research/benchmark.md | 작성 예정 |
-| 규제 | 01-research/regulatory-requirements.md | 원문 검증 예정 |
+| 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 검토안 |
+| 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 1차 검토안 · 일부 원문 미확보 |
 | 요구사항 | [requirements](02-business/requirements.md) | 초기 기준안 |
 | 도메인·용어·흐름 | 02-business/ | 상세 정의 예정 |
 | 탐지·대응·운영 정책 | 03-policy/ | 상세 정의 예정 |
