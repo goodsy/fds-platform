@@ -8,12 +8,12 @@
 | 기능 관리 | [features](00-project/features.md) | 후보 · G0 미승인 |
 | 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 보강 검토안 |
 | 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 2차 조사 검토안 · 일부 원문 미확보 · G0 미승인 |
-| 요구사항 | [requirements](02-business/requirements.md) | 초기 기준안 |
+| 요구사항 | [requirements](02-business/requirements.md) | 세부 요구사항 검토안 · G0 미승인 |
 | 업무·도메인 | 02-business/ | 상세 정의 예정 |
 | 탐지·대응·운영 정책 | 03-policy/ | 상세 정의 예정 |
 | UI·API·DB·연동 설계 | 04-design/ | 미착수 |
 | 검증 | 05-verification/ | 미착수 |
-| 결정사항 | [decision-log](06-decisions/decision-log.md) | 미확정 목록 |
+| 결정사항 | [decision-log](06-decisions/decision-log.md) | D-01~30 미확정 · 검토 방향 추가 |
 | 운영 | 07-operations/ | 미착수 |
 
 ## 영역별 산출물 계획
