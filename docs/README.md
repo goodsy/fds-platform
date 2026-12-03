@@ -6,7 +6,7 @@
 | 개발 계획 | [roadmap](00-project/roadmap.md) | 검토안 |
 | 개발 프로세스 | [development-process](00-project/development-process.md) | 승인 |
 | 기능 관리 | [features](00-project/features.md) | 후보 · G0 미승인 |
-| 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 검토안 |
+| 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 보강 검토안 |
 | 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 2차 조사 검토안 · 일부 원문 미확보 · G0 미승인 |
 | 요구사항 | [requirements](02-business/requirements.md) | 초기 기준안 |
 | 업무·도메인 | 02-business/ | 상세 정의 예정 |
