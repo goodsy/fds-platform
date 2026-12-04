@@ -5,7 +5,7 @@
 | 제품 목표 | [overview](00-project/overview.md) | 검토안 |
 | 개발 계획 | [roadmap](00-project/roadmap.md) | 검토안 |
 | 개발 프로세스 | [development-process](00-project/development-process.md) | 승인 |
-| 기능 관리 | [features](00-project/features.md) | MVP 기본 범위 승인 · 기능별 G0 최종 미승인 |
+| 기능 관리 | [features](00-project/features.md) | MVP 기본 범위 및 탐지 범위 승인 · 기능별 G0 최종 미승인 |
 | 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 보강 검토안 |
 | 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 2차 조사 검토안 · 일부 원문 미확보 · G0 미승인 |
 | 요구사항 | [requirements](02-business/requirements.md) | 세부 요구사항 검토안 · G0 미승인 |
@@ -13,7 +13,7 @@
 | 탐지·대응·운영 정책 | 03-policy/ | 상세 정의 예정 |
 | UI·API·DB·연동 설계 | 04-design/ | 미착수 |
 | 검증 | 05-verification/ | 미착수 |
-| 결정사항 | [decision-log](06-decisions/decision-log.md) | D-01 승인(논리적 관리) · D-02 승인(카드 결제 우선) · MVP 기본 범위 B안 승인 · D-03~30 미확정 |
+| 결정사항 | [decision-log](06-decisions/decision-log.md) | D-01 승인(논리적 관리) · D-02 승인(카드 결제 우선) · MVP 기본 범위 및 탐지 유형·실행 방식 B안 승인 · D-03~30 미확정 |
 | 운영 | 07-operations/ | 미착수 |
 
 ## 영역별 산출물 계획
