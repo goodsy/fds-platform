@@ -13,7 +13,7 @@
 | 탐지·대응·운영 정책 | 03-policy/ | 상세 정의 예정 |
 | UI·API·DB·연동 설계 | 04-design/ | 미착수 |
 | 검증 | 05-verification/ | 미착수 |
-| 결정사항 | [decision-log](06-decisions/decision-log.md) | D-01~30 미확정 · 검토 방향 추가 |
+| 결정사항 | [decision-log](06-decisions/decision-log.md) | D-01 승인(논리적 관리) · D-02~30 미확정 |
 | 운영 | 07-operations/ | 미착수 |
 
 ## 영역별 산출물 계획
