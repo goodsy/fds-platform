@@ -9,7 +9,7 @@
 | 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 보강 검토안 · G0 제품 반영 범위 확정 |
 | 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 2차 조사 검토안 · D-21·23 원칙 승인 · 개별 적용성 및 일부 원문 미확인 · G0 제품 원칙 승인 |
 | 요구사항 | [requirements](02-business/requirements.md) | REQ-01~10 · AC-01~10 G0 v1.0 승인 |
-| 업무·도메인 | 02-business/ | G1 다음 작업 · 상세 정의 미착수 |
+| 업무·도메인 | [glossary](02-business/glossary.md), [domain-model](02-business/domain-model.md), [business-flow](02-business/business-flow.md), [use-cases](02-business/use-cases.md) | G1 업무 검토안 작성 · 미승인 |
 | 탐지·대응·운영 정책 | 03-policy/ | G1 정의 대상 · 미착수 |
 | UI·API·DB·연동 설계 | 04-design/ | 미착수 |
 | 검증 | 05-verification/ | 미착수 |
