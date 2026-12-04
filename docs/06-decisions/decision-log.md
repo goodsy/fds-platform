@@ -172,3 +172,26 @@ G0: 주요 범위 결정 8개 및 FDS-001~008 최종 기준선 v1.0 승인 완�
 
 ## 2026-12-04 G1 업무·도메인 검토 인계 (미승인)
 [업무 사례 및 G1 검토 연결](../02-business/use-cases.md)의 5절에서 기존 D-01~30의 개별 쟁점·권장안·검증과 04번 정책 영역을 연결한다. 신규 D 없음, 기존 승인·미확정 상태 변경 없음. 사건 정합성(D-26, D-17), 정책 생명주기(D-27), 부분 평가(D-08, D-15), 대응 상태(D-28), 조사 재개·라벨(D-12, D-29), 권한/데이터(D-19, D-20) 우선 상호 검토. 상세 정책은 04번에서 단일 원본 관리, 총괄 승인 결과만 이 대장에 기록한다. G1 미승인.
+
+
+## 2026-12-04 G1 탐지·대응 정책 검토 인계 (미승인)
+기준 커밋 `caa620c48f8bbba9ba6ce6d3b2ab404bf5804a8e`의 G0 v1.0·업무 검토안 및 UC-01~28을 사용. 상세 선택지·장단점·권장안·위험도·REQ/AC/UC는 각 정책 문서 단일 원본: [event-policy.md](../03-policy/event-policy.md), [detection-policy.md](../03-policy/detection-policy.md), [risk-policy.md](../03-policy/risk-policy.md), [response-policy.md](../03-policy/response-policy.md), [exception-policy.md](../03-policy/exception-policy.md), [investigation-policy.md](../03-policy/investigation-policy.md), [audit-policy.md](../03-policy/audit-policy.md). 신규 D 없음. 기존 승인 8개 및 모든 D 상태 변경 없음.
+
+총괄 검토 권장 순서(승인 아님; 상호 의존되는 선택지는 함께 검토 가능):
+
+| 순서 | 기존 ID | 정책 원본 | 이유 |
+|---|---|---|---|
+| 1 | D-26 → D-17 | [event-policy.md](../03-policy/event-policy.md) | 원 사건 의미·시간·정합성 먼저; 집계·재처리 선행 |
+| 2 | D-05 → D-24 | [event-policy.md](../03-policy/event-policy.md) | 집계 대상과 서비스 격리 |
+| 3 | D-03 → D-04 → D-06 → D-27 | [detection-policy.md](../03-policy/detection-policy.md) | 적용 기준·임계값·목록·버전 |
+| 4 | D-08 → D-15 | [risk-policy.md](../03-policy/risk-policy.md) | 위험 수준과 부분 실패 |
+| 5 | D-14 → D-16 | [exception-policy.md](../03-policy/exception-policy.md) | 장애·시간 초과 의미; 수치 G3 |
+| 6 | D-10 → D-11 → D-28 | [response-policy.md](../03-policy/response-policy.md) | 가상 대응과 합성 결과 대사; 실제 실행 유보 |
+| 7 | D-12 → D-29 | [investigation-policy.md](../03-policy/investigation-policy.md) | 조사 단위·사실 라벨 및 재개 |
+| 8 | D-19 → D-20 | [audit-policy.md](../03-policy/audit-policy.md) | 권한·승인·보존 원칙(전 단계 공통 제약; 승인 전 실제 데이터 금지) |
+| 9 | D-25 → D-30 | [audit-policy.md](../03-policy/audit-policy.md) | 권리·성과/전환; 실제 적용성 및 G6 별도 |
+| 10 | D-13 → D-18 | [investigation-policy.md](../03-policy/investigation-policy.md) / [audit-policy.md](../03-policy/audit-policy.md) | 기한·알림 기준; 구체 수치/채널 후속 |
+
+D-07 서비스/정책별 모드 상세는 response-policy의 후보로 총괄 확인(승인 원칙 변경 없음). D-22 최종 공동 탐지룰 전문·PG 적용성은 조사 담당자 확인 필요; 확인 전 의무·실제 정책 확정 금지. D-21 개별 법적 적용성·D-23 실제 연계는 미확정 유지. D-19/20은 전 정책 제약으로 선행 확인 가능; 구체 법적 근거/보존·성능·운영 값은 후속 적용 환경과 Gate에서 확인. G1 승인 및 G2~G6 별도, 실제 강제 조치 제외.
+
+문서 자체 정합성 검토: G0 REQ-01~10, FDS-001~008, AC-01~10 및 03번 UC-01~28 추적 범위 유지; P1/P2 및 실제 거래 실행 제외, 부분 실패·누락/라벨 부재를 정상으로 처리하지 않음. 업무 정책 후보 간 사건→Rule→판단→대응→조사→감사/운영 흐름 및 책임 경계 확인. 독립 리뷰, 실제 시험, 개별 법적 적용성 및 성능은 미검증. 사용자 승인 전 정책 확정 또는 기술 설계 착수 금지.

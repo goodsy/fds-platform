@@ -65,3 +65,5 @@ P1 후보: FDS-009 Replay, 주기적 위험 탐지·비율·정보 변경·순�
 
 
 2026-12-04: [업무·도메인](../02-business/domain-model.md), [용어](../02-business/glossary.md), [흐름](../02-business/business-flow.md), [사례·추적](../02-business/use-cases.md) G1 검토안 작성. FDS-001~008 및 AC-01~10에 합성 UC-01~28 연결. G0 범위·의존성·완료 기준 유지. 정책 상호 검토 및 G1 사용자 승인 필요; 구현·시험 미수행.
+
+2026-12-04: G1 [탐지·대응 정책](../03-policy/detection-policy.md) 및 이벤트·위험·대응·예외·조사·감사/운영 7개 상세 검토안 작성. REQ-01~10, FDS-001~008, AC-01~10 및 UC-01~28 연결; G0 기준선·기능 상태 유지. [결정대장](../06-decisions/decision-log.md)의 총괄 순차 검토 및 G1 사용자 승인 필요. 실제 시험·기술 설계 미착수.

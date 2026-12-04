@@ -10,7 +10,7 @@
 | 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 2차 조사 검토안 · D-21·23 원칙 승인 · 개별 적용성 및 일부 원문 미확인 · G0 제품 원칙 승인 |
 | 요구사항 | [requirements](02-business/requirements.md) | REQ-01~10 · AC-01~10 G0 v1.0 승인 |
 | 업무·도메인 | [glossary](02-business/glossary.md), [domain-model](02-business/domain-model.md), [business-flow](02-business/business-flow.md), [use-cases](02-business/use-cases.md) | G1 업무 검토안 작성 · 미승인 |
-| 탐지·대응·운영 정책 | 03-policy/ | G1 정의 대상 · 미착수 |
+| 탐지·대응·운영 정책 | [event-policy](03-policy/event-policy.md), [detection-policy](03-policy/detection-policy.md), [risk-policy](03-policy/risk-policy.md), [response-policy](03-policy/response-policy.md), [exception-policy](03-policy/exception-policy.md), [investigation-policy](03-policy/investigation-policy.md), [audit-policy](03-policy/audit-policy.md) | G1 상세 정책 검토안 작성 · 미승인 |
 | UI·API·DB·연동 설계 | 04-design/ | 미착수 |
 | 검증 | 05-verification/ | 미착수 |
 | 결정사항 | [decision-log](06-decisions/decision-log.md) | G0 v1.0 최종 승인 · D-01 승인(논리적 관리) · D-02 승인(카드 결제 우선) · MVP 기본 범위 및 탐지 유형·실행 방식 B안 승인 · D-07 단계적 관찰 승인 · D-09 대응 기능 검증형 승인 · D-21 규제 적용·책임 원칙 승인(개별 적용성 미확정) · D-23 API 통제 분담 원칙 승인 · D-03~06,08,10~20,22,24~30 미확정 |
