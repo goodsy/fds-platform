@@ -1,6 +1,8 @@
 # 국내외 FDS 벤치마킹
 
-상태: 1차 조사 보강 검토안 | 확인일: 2026-12-03 | 제품 반영 범위는 G0 기준선 v1.0 승인(2026-12-04); 조사 사실의 확인 수준은 유지
+상태: G0 v1.1 변경 승인(2026-12-10, CR-D01~08); 기존 v1.0 승인 및 G1 세부 승인 이력 보존. G1 변경 상세·전체 승인 대기, 구현·시험·운영 미승인. 아래 기존 기록은 당시 기준이며 v1.1 승인 절 우선.
+
+이전 상태: 1차 조사 보강 검토안 | 확인일: 2026-12-03 | 제품 반영 범위는 G0 기준선 v1.0 승인(2026-12-04); 조사 사실의 확인 수준은 유지
 관련: [업무 요구사항](../02-business/requirements.md), [로드맵](../00-project/roadmap.md)
 
 ## 1. 목적 및 조사 기준
@@ -160,3 +162,18 @@ NICE페이먼츠·스마트로·헥토파이낸셜은 공식 검색에서 상세
 | 중간 | 조사 병합·기한·알림 | 기본 조사 큐, 중복·누락·재열기 검증 | D-12,13,18 |
 | 높음 | 규제 적용 및 기존 보안 통제 | 규제 원문과 기존 시스템 책임 확인, 중복 통제 방지 | D-21~23 |
 문서 자체 검토: 기존 ID 보존, 공개 사실/제안 구분, G0/G6 미승인 유지, 회사 내부 정보 미포함. 미검증: 타사 내부 정책, 실제 PG 연동·성능·오탐률, 독립 설계 검토 및 운영 테스트. 본 문서는 연구 산출물이며 구현 완료 또는 규제 준수 판정이 아니다.
+
+## 9. 금융 관련 보안 이상행위 공개 사례 보강 (확인일 2026-12-10)
+
+BEN-01~18 유지. 아래 신규 ID는 기존 대장과 중복되지 않으며 공개 기능의 확인과 BIZ 적용 제안을 분리한다. 발행일 미표기 페이지는 확인일 기준, 실제 내부 임계값·알고리즘·운영 범위 미확인.
+
+| ID | 공개 근거 | 확인 내용 | BIZ 적용 제안 |
+|---|---|---|---|
+| BEN-19 | [토스페이먼츠 FDS](https://docs.tosspayments.com/resources/glossary/fds) | 일반 보안 시스템과 거래 분석 기반 FDS의 역할 구분 | D-23, CR-SEC-01 |
+| BEN-20 | [토스페이먼츠 보안과 신뢰](https://docs.tosspayments.com/reference/using-api/security-trust) | API 키 유출·상점관리자 도용 신고 경로 | CR-SEC-06,09; 내부 탐지 방식 미확인 |
+| BEN-21 | [Stripe 카드 테스팅 대응](https://support.stripe.com/questions/how-do-i-prevent-card-testing-attacks) | 카드 테스팅 행위 관련 Radar Rule 권고 | CR-SEC-05; 승인된 횟수·고유 대상 집계 |
+| BEN-22 | [Adyen 사용자 위험](https://docs.adyen.com/marketplaces/identify-account-holder-risk/) | 계정 탈취·가맹점 위험 신호 및 사례 조사 | CR-SEC-06,07,09 |
+| BEN-23 | [Adyen 지급 거래 Rule](https://docs.adyen.com/payouts/payout-service/transaction-rules/) | 현재/누적 지급 데이터의 조건 평가; business accounts 기능은 파일럿으로 제한 | CR-SEC-07; 실제 차단 도입 아님 |
+| BEN-24 | [AWS WAF ATP](https://docs.aws.amazon.com/waf/latest/developerguide/waf-atp.html) | 로그인 요청 검사, CloudFront에서 응답 성공/실패 분석 | CR-SEC-03,06; WAF 책임 유지 |
+
+[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)는 GUIDE 참고(인증·인가 실패, 안전한 기록), 제품 사례가 아니다. CR-SEC-03,11 연결. G0 v1.1 제품 범위 승인과 타사 사실/기술 계약 승인은 별개이다.
