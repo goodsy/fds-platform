@@ -1,21 +1,21 @@
 # 문서 안내
 
-현재 상태: G0 v1.1 및 기존 G1 세부 23/23 + CR-G1-01~10 B안 10/10 상세 승인(2026-12-10). 독립 재검토 24건에 대한 총괄 문서 정비 반영; 변경분 독립 재검토 및 G1 전체 최종 승인 대기. G2 착수 금지; 기술·구현·시험·운영 미승인.
+현재 상태: G0 v1.1 및 G1 통합 기준선 v1.1 사용자 최종 승인(2026-12-10). 기존 G1 세부 23/23 및 CR-G1-01~10 B안 10/10 승인 유지(CR-G1-08~10 포함). 03·04 변경분 독립 재검토 완료, 잔여 G1 차단 0건. G2 화면/입출력 시나리오 설계 착수 가능(미착수); G2·G3 승인, 구현·시험·운영은 별도이며 미수행. 기존 승인 범위와 이력 보존. G0 v1.1 및 CR-G1-01~10 상세 승인 절이 충돌하는 과거 서술에 우선한다. 과거 승인 대기 문구는 당시 이력이며 후보 정책·기술 계약·운영값까지 확정된 것은 아니다.
 
 | 영역 | 기준 문서 | 상태 |
 |---|---|---|
-| 제품 목표 | [overview](00-project/overview.md) | G0 v1.0 제품 방향 승인 |
-| 개발 계획 | [roadmap](00-project/roadmap.md) | G0 승인 · G1 통합 정비/최종 승인 검토안 |
+| 제품 목표 | [overview](00-project/overview.md) | G0 v1.1 제품 방향 승인 · G1 v1.1 통합 승인 |
+| 개발 계획 | [roadmap](00-project/roadmap.md) | G0·G1 v1.1 승인 · G2 착수 가능, 미착수 |
 | 개발 프로세스 | [development-process](00-project/development-process.md) | 승인 |
-| 기능 관리 | [features](00-project/features.md) | FDS-001~008 G0 v1.0 승인 · G1 세부 23/23 승인, 전체 승인 대기; FDS-009~010 후보 |
+| 기능 관리 | [features](00-project/features.md) | FDS-001~008 G0·G1 v1.1 승인; FDS-009~010 후보; 구현·시험 미착수 |
 | 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 보강 검토안 · G0 제품 반영 범위 확정 |
 | 규제 | [regulatory-requirements](01-research/regulatory-requirements.md) | 2차 조사 검토안 · D-21·23 원칙 승인 · 개별 적용성 및 일부 원문 미확인 · G0 제품 원칙 승인 |
-| 요구사항 | [requirements](02-business/requirements.md) | REQ-01~10 · AC-01~10 G0 v1.0 승인 |
-| 업무·도메인 | [glossary](02-business/glossary.md), [domain-model](02-business/domain-model.md), [business-flow](02-business/business-flow.md), [use-cases](02-business/use-cases.md) | G1 통합 기준선 v1.0 검토안 · 전체 승인 대기 |
-| 탐지·대응·운영 정책 | [event-policy](03-policy/event-policy.md), [detection-policy](03-policy/detection-policy.md), [risk-policy](03-policy/risk-policy.md), [response-policy](03-policy/response-policy.md), [exception-policy](03-policy/exception-policy.md), [investigation-policy](03-policy/investigation-policy.md), [audit-policy](03-policy/audit-policy.md) | G1 세부 정책 23/23 승인 · 통합 현행화 · 전체 승인 대기 |
-| UI·API·DB·연동 설계 | 04-design/ | 미착수 |
+| 요구사항 | [requirements](02-business/requirements.md) | REQ-01~10 · AC-01~10 및 CR-SEC-01~17 G0 v1.1 범위 승인(P1/P2 후보 유지) |
+| 업무·도메인 | [glossary](02-business/glossary.md), [domain-model](02-business/domain-model.md), [business-flow](02-business/business-flow.md), [use-cases](02-business/use-cases.md) | G1 v1.1 통합 승인 · 검증 계획 미실행 |
+| 탐지·대응·운영 정책 | [event-policy](03-policy/event-policy.md), [detection-policy](03-policy/detection-policy.md), [risk-policy](03-policy/risk-policy.md), [response-policy](03-policy/response-policy.md), [exception-policy](03-policy/exception-policy.md), [investigation-policy](03-policy/investigation-policy.md), [audit-policy](03-policy/audit-policy.md) | G1 v1.1 통합 승인 · 운영값/기술 계약 미승인 |
+| UI·API·DB·연동 설계 | 04-design/ | G2 Mock UI/입출력 시나리오 착수 가능, 미착수; G3 별도 승인 |
 | 검증 | 05-verification/ | 미착수 |
-| 결정사항 | [decision-log](06-decisions/decision-log.md) | G0 v1.0 승인(D-01, D-02, D-07, D-09, D-21, D-23 및 MVP 범위/유형) · G1 세부 23/23 승인(D-03~06, D-07 상세, D-08, D-10, D-12~20, D-24~30) · RV-01~09 통합 정비 · G1 전체 승인 대기; D-11 실제 강제 기간/해제 후속 범위, D-22 공동룰 원문/적용성 미확인 |
+| 결정사항 | [decision-log](06-decisions/decision-log.md) | G0 v1.1 승인(D-01, D-02, D-07, D-09, D-21, D-23 및 MVP 범위/유형, CR-D01~08) · G1 세부 23/23 승인(D-03~06, D-07 상세, D-08, D-10, D-12~20, D-24~30) 및 CR-G1-01~10 · RV-01~09, CR-RV-01~10, BD/IR 24건 통합 · G1 v1.1 전체 승인; D-11 실제 강제 기간/해제 후속 범위, D-22 공동룰 원문/적용성 미확인 |
 | 운영 | 07-operations/ | 미착수 |
 
 ## 영역별 산출물 계획
@@ -44,6 +44,11 @@ AI 지침은 [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), [rules](../.c
 ## 이전 G1 통합 기준선 v1.1 최종 승인 검토 상태 (7/7 승인 당시 이력)
 기존 G1 세부 결정 23/23 및 CR-G1-01~07 B안 7/7 승인(2026-12-10), [결정대장](06-decisions/decision-log.md)의 CR-RV-01~10 정합성 정비 및 최종 승인 검토안 참조. G0 v1.1 범위·기존 기능 의존성·REQ/AC 유지. 과거 v1.0 범위/상태 또는 G1 상세 미승인 표현은 당시 이력이며 이 절 우선. G1 전체 사용자 승인 전 G2 착수 금지. 실제 시험·독립 기술 설계 리뷰·운영 미수행.
 
-## 현재 기준선 — 독립 재검토 반영
+## 이전 기준선 — 독립 재검토 반영 당시 이력
 G0 v1.1 및 기존 G1 세부 23/23 + CR-G1-01~10 B안 10/10 상세 승인(2026-12-10). 독립 재검토 24건에 대한 총괄 문서 정비 반영; 변경분 독립 재검토 및 G1 전체 최종 승인 대기. G2 착수 금지; 기술·구현·시험·운영 미승인.
 [결정대장](06-decisions/decision-log.md)의 CR-G1-08~10 승인 및 기존 CR-RV-01~10에 연결한 BD/IR 24건 대응표와 G3/G4/G6 필수 인계를 참조한다. 기존 G0 범위·REQ·AC·기능 ID와 승인 이력 변경 없음. 이전 7/7 상세 승인 및 승인 대기 표기는 당시 이력이며 이 절이 현재 상태 기준이다. 실제 시험/운영 미수행.
+
+
+## G1 v1.1 최종 승인 상태 (2026-12-10)
+G0 v1.1 및 G1 통합 기준선 v1.1 사용자 최종 승인(2026-12-10). 기존 G1 세부 23/23 및 CR-G1-01~10 B안 10/10 승인 유지(CR-G1-08~10 포함). 03·04 변경분 독립 재검토 완료, 잔여 G1 차단 0건. G2 화면/입출력 시나리오 설계 착수 가능(미착수); G2·G3 승인, 구현·시험·운영은 별도이며 미수행.
+[결정대장](06-decisions/decision-log.md)의 G1 통합 기준선 v1.1 최종 승인 절 및 24건 독립 재검토 대응·필수 Gate 인계 참조. 과거 승인 대기 표현은 당시 이력이며 현재 승인 상태는 상단 및 이 절 우선. 기존 정책과 후보/제외 범위, 실제 적용성 미확인, G3/G4/G6 필수 검증·차단 조건 유지. 합성 시험 미실행, 실제 운영 미승인.
