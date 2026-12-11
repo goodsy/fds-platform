@@ -1,11 +1,11 @@
 # 문서 안내
 
-현재 상태: G0 v1.1 및 G1 통합 기준선 v1.1 사용자 최종 승인(2026-12-10). 기존 G1 세부 23/23 및 CR-G1-01~10 B안 10/10 승인 유지(CR-G1-08~10 포함). 03·04 변경분 독립 재검토 완료, 잔여 G1 차단 0건. G2 최초 검토 착수; 추가 보안 UX 통합 B안 사용자 승인(2026-12-11), 상세 설계/Mock 미완료, G2-D01~07 및 G2 최종 승인 대기; G3·구현·시험·운영 미승인/미수행. 기존 승인 범위와 이력 보존. G0 v1.1 및 CR-G1-01~10 상세 승인 절이 충돌하는 과거 서술에 우선한다. 과거 승인 대기 문구는 당시 이력이며 후보 정책·기술 계약·운영값까지 확정된 것은 아니다.
+현재 상태: G0 v1.1 및 G1 통합 기준선 v1.1 사용자 최종 승인(2026-12-10). 기존 G1 세부 23/23 및 CR-G1-01~10 B안 10/10 승인 유지(CR-G1-08~10 포함). 03·04 변경분 독립 재검토 완료, 잔여 G1 차단 0건. G2-D01~07 B안 7/7 사용자 승인(2026-12-12); 1차 핵심 UI-001~010 상세 초안 및 합성 Mock 제작, 사용자 화면 검토 대기; 2·3차 및 G2 최종 미승인; G3·실제 구현·시험·운영 미수행. 기존 승인 범위와 이력 보존. G0 v1.1 및 CR-G1-01~10 상세 승인 절이 충돌하는 과거 서술에 우선한다. 과거 승인 대기 문구는 당시 이력이며 후보 정책·기술 계약·운영값까지 확정된 것은 아니다.
 
 | 영역 | 기준 문서 | 상태 |
 |---|---|---|
 | 제품 목표 | [overview](00-project/overview.md) | G0 v1.1 제품 방향 승인 · G1 v1.1 통합 승인 |
-| 개발 계획 | [roadmap](00-project/roadmap.md) | G0·G1 v1.1 승인 · G2 최초 검토 착수·보안 UX B안 승인; 최종 미승인 |
+| 개발 계획 | [roadmap](00-project/roadmap.md) | G0·G1 v1.1 승인 · G2-D01~07 승인·1차 Mock 제작; 최종 미승인 |
 | 개발 프로세스 | [development-process](00-project/development-process.md) | 승인 |
 | 기능 관리 | [features](00-project/features.md) | FDS-001~008 G0·G1 v1.1 승인; FDS-009~010 후보; 구현·시험 미착수 |
 | 벤치마킹 | [benchmark](01-research/benchmark.md) | 1차 조사 보강 검토안 · G0 제품 반영 범위 확정 |
@@ -13,7 +13,7 @@
 | 요구사항 | [requirements](02-business/requirements.md) | REQ-01~10 · AC-01~10 및 CR-SEC-01~17 G0 v1.1 범위 승인(P1/P2 후보 유지) |
 | 업무·도메인 | [glossary](02-business/glossary.md), [domain-model](02-business/domain-model.md), [business-flow](02-business/business-flow.md), [use-cases](02-business/use-cases.md) | G1 v1.1 통합 승인 · 검증 계획 미실행 |
 | 탐지·대응·운영 정책 | [event-policy](03-policy/event-policy.md), [detection-policy](03-policy/detection-policy.md), [risk-policy](03-policy/risk-policy.md), [response-policy](03-policy/response-policy.md), [exception-policy](03-policy/exception-policy.md), [investigation-policy](03-policy/investigation-policy.md), [audit-policy](03-policy/audit-policy.md) | G1 v1.1 통합 승인 · 운영값/기술 계약 미승인 |
-| UI·API·DB·연동 설계 | [화면 설계 입력](04-design/ui/screen-design.md), [Mock 검증 계획](04-design/ui/ui-verification.md) | 보안 UX B안 승인; G2-D01~07 및 G2 최종 승인 대기; Mock 미제작; G3 별도 승인 |
+| UI·API·DB·연동 설계 | [화면 설계 입력](04-design/ui/screen-design.md), [Mock 검증 계획](04-design/ui/ui-verification.md) | 보안 UX 및 G2-D01~07 승인; [1차 Mock](04-design/ui/mock/index.html) 제작·검토 대기; G2 최종/G3 별도 승인 |
 | 검증 | 05-verification/ | 미착수 |
 | 결정사항 | [decision-log](06-decisions/decision-log.md) | G0 v1.1 승인(D-01, D-02, D-07, D-09, D-21, D-23 및 MVP 범위/유형, CR-D01~08) · G1 세부 23/23 승인(D-03~06, D-07 상세, D-08, D-10, D-12~20, D-24~30) 및 CR-G1-01~10 · RV-01~09, CR-RV-01~10, BD/IR 24건 통합 · G1 v1.1 전체 승인; D-11 실제 강제 기간/해제 후속 범위, D-22 공동룰 원문/적용성 미확인 |
 | 운영 | 07-operations/ | 미착수 |
@@ -57,3 +57,6 @@ G0 v1.1 및 G1 통합 기준선 v1.1 사용자 최종 승인(2026-12-10). 기존
 ## G2 추가 보안 UX 통합 방향 승인 (2026-12-11)
 G2 최초 검토 착수; 추가 보안 UX 통합 B안 사용자 승인(2026-12-11), 상세 설계/Mock 미완료, G2-D01~07 및 G2 최종 승인 대기; G3·구현·시험·운영 미승인/미수행.
 [설계 입력](04-design/ui/screen-design.md) · [검증 계획](04-design/ui/ui-verification.md). 기존 G0/G1 승인·ID·범위·인계 유지; 이전 G2 미착수 표기는 당시 이력이다.
+
+## G2 진행 현행화 (2026-12-12)
+G2-D01~07 B안 7/7 사용자 승인(2026-12-12); 1차 핵심 UI-001~010 상세 초안 및 합성 Mock 제작, 사용자 화면 검토 대기; 2·3차 및 G2 최종 미승인; G3·실제 구현·시험·운영 미수행. 기존 G0/G1 및 추가 보안 B안 유지. 이전 상태는 당시 이력. [결정대장](06-decisions/decision-log.md).
