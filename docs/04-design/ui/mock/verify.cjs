@@ -7,10 +7,10 @@ script=script.replace('const m=model(data),s=m.state,','const m=model(data),s=m.
 const ctx={document};vm.createContext(ctx);vm.runInContext(script,ctx);
 const {m,s,render,rows}=ctx.TEST;const content=()=>el('content').innerHTML;const click=(a,id='')=>handlers.click({target:{closest:()=>({dataset:{a,id}})}});
 const set=(id,val)=>el(id).value=val;
-assert.match(content(),/대시보드/); assert.match(content(),/확인 대상 탐지/);
+assert.match(content(),/대시보드/);el("menuSearch").oninput({target:{value:"조사"}});assert.match(el("menuResults").innerHTML,/조사 관리/);assert.equal(el("primaryNav").hidden,true);el("menuSearch").oninput({target:{value:""}});assert.equal(el("primaryNav").hidden,false); assert.match(content(),/확인 대상 탐지/);
 assert.match(content(),/업무별 확인 대상/); assert.equal(el("crumb").textContent,"대시보드"); click("workload","지급대행");assert.equal(rows().length,1);assert.match(content(),/정상 대량 지급 검토/);assert.equal(el("crumb").textContent,"이상행위 관리 / 탐지 내역");
 click('nav','detections');assert.match(content(),/타 가맹점 객체 접근 거부/);
-click('select','A-101');assert.match(content(),/일부 평가가 완료되지/);assert.match(content(),/관찰 포함 전체 위험/);assert.match(content(),/HTTP 응답/);
+click('select','A-101');assert.match(content(),/일부 평가가 완료되지/);assert.match(content(),/관찰 포함 전체 위험/);assert.match(content(),/HTTP 응답/);assert.match(content(),/data-id="events" class="active"/);click("evidenceTab","validation");assert.match(content(),/data-id="validation" class="active"/);assert.match(el("subnav").innerHTML,/탐지 내역/);
 click('form','link');set('reason','합성 조사');click('create','A-101');assert.match(content(),/합성 조사/);
 click('form','fact');set('attempt','A-101');set('fact','정상 확인');set('reason','합성');set('evidence','DEMO');click('fact');assert.equal(m.current().facts['A-101'],'정상 확인');
 click('form','close');set('reason','완료');set('evidence','DEMO');click('close');assert.equal(m.current().status,'종결');
@@ -23,4 +23,4 @@ s.fault='권한 없음';render();assert.match(content(),/조회할 수 없습니
 s.fault='정상';m.act('service',{value:'DEMO-B'});render();assert.match(content(),/수취 계좌 변경 인가 거부/);assert.doesNotMatch(content(),/타 가맹점 객체 접근 거부/);assert.equal(m.act('select',{id:'A-101'}),false);
 m.act('actor',{value:'조사 담당'});s.fault='필수 감사 실패';assert.equal(m.act('create',{id:'B-101',reason:'합성'}),false);assert.equal(m.rows().length,1);
 assert.match(html,/connect-src 'none'/);assert.doesNotMatch(script,/\bfetch\(|XMLHttpRequest|localStorage|sessionStorage/);
-console.log('PASS: JS syntax, menu breadcrumb and workload drill-down, simulated render, mixed/partial, HTTP, create/fact/close, duplicate warning & separate purpose, input retention, approval, role, fault, service isolation, no external call/storage');
+console.log('PASS: JS syntax, group navigation, menu search, detail section tabs, breadcrumb and workload drill-down, simulated render, mixed/partial, HTTP, create/fact/close, duplicate warning & separate purpose, input retention, approval, role, fault, service isolation, no external call/storage');
