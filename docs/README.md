@@ -13,7 +13,7 @@
 | 요구사항 | [requirements](02-business/requirements.md) | REQ-01~10 · AC-01~10 및 CR-SEC-01~17 G0 v1.1 범위 승인(P1/P2 후보 유지) |
 | 업무·도메인 | [glossary](02-business/glossary.md), [domain-model](02-business/domain-model.md), [business-flow](02-business/business-flow.md), [use-cases](02-business/use-cases.md) | G1 v1.1 통합 승인 · 검증 계획 미실행 |
 | 탐지·대응·운영 정책 | [event-policy](03-policy/event-policy.md), [detection-policy](03-policy/detection-policy.md), [risk-policy](03-policy/risk-policy.md), [response-policy](03-policy/response-policy.md), [exception-policy](03-policy/exception-policy.md), [investigation-policy](03-policy/investigation-policy.md), [audit-policy](03-policy/audit-policy.md) | G1 v1.1 통합 승인 · 운영값/기술 계약 미승인 |
-| UI·API·DB·연동 설계 | [화면 설계 입력](04-design/ui/screen-design.md), [Mock 검증 계획](04-design/ui/ui-verification.md) | 보안 UX 및 G2-D01~07 승인 · [Mock v0.4](04-design/ui/mock/index.html) 검토 대기 · G2 최종 승인 보류 · G3 계약 미확정 |
+| UI·API·DB·연동 설계 | [화면 설계 입력](04-design/ui/screen-design.md), [Mock 검증 계획](04-design/ui/ui-verification.md) | 보안 UX 및 G2-D01~07 승인 · [Mock v0.4](04-design/ui/mock/index.html) 검토 대기 · v0.5 개선 요구·[G3 인계](00-project/roadmap.md) 정리 · G2 최종 승인 보류 · G3 계약 미확정 |
 | 검증 | 05-verification/ | 미착수 |
 | 결정사항 | [decision-log](06-decisions/decision-log.md) | G0 v1.1 승인(D-01, D-02, D-07, D-09, D-21, D-23 및 MVP 범위/유형, CR-D01~08) · G1 세부 23/23 승인(D-03~06, D-07 상세, D-08, D-10, D-12~20, D-24~30) 및 CR-G1-01~10 · RV-01~09, CR-RV-01~10, BD/IR 24건 통합 · G1 v1.1 전체 승인; D-11 실제 강제 기간/해제 후속 범위, D-22 공동룰 원문/적용성 미확인 |
 | 운영 | 07-operations/ | 미착수 |
