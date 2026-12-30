@@ -519,3 +519,29 @@ Q가 있는 분기의 고유 요청은 세 건, 합계 250원이다. 130원·220
 - **승인 정책**　[이벤트](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/event-policy.md) · [탐지](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/detection-policy.md) · [위험](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/risk-policy.md) · [대응](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/response-policy.md) · [예외](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/exception-policy.md) · [조사](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/investigation-policy.md) · [감사와 운영](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/audit-policy.md)
 - **외부 참고 · 2026-12-25 확인**　[Microsoft Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)의 캐시와 기준 자료 간 불일치, [PostgreSQL Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)의 읽기 시점 차이 사례, [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)의 로그 제외 항목을 대조했다. 특정 구현의 동작을 다른 제품이나 FDS의 보장으로 일반화하지 않는다.
 - **작성자 점검**　합성 산술·시간 구간·정정·성과 분모, 문서의 표·도식·링크와 24개 ID를 대조했다. 정식 설계 승인·독립 검토·실제 저장소 시험과 구분한다.
+
+## 12. 독립 재검토 보완 — G3-B03 / G3-I03 (2026-12-30, 미승인)
+
+논리 저장 영역 9개를 유지한다. 아래 제약은 후보 모델의 최소 안전성 계약이다. 실제 DDL·컬럼·정밀도·격리 설정은 승인 후 확정한다. G2 화면/조회 계약은 분리한다.
+
+| 기록 경계 | 유일성/변경 조건 후보 | 적격성·검증 |
+|---|---|---|
+| 접수 | 인증된 환경·서비스·제공자·경로·보장된 전달 참조 | 보장 없음은 별도 수신 추적; NULL/빈 문자열을 동일 키로 강제 병합하지 않음 |
+| 권위 사건/판본 | 환경·서비스·권위 범위·원 사건 참조 + 판본 | 키 충돌 시 내용·권위 비교. 동일 판본 상충은 기존 사실과 충돌 근거를 각각 남김 |
+| 유효 기여 | 환경·서비스·지표 정의·업무 단위; 현 판본 조건부 변경 | 정정 전후 기여 교체와 영향 범위가 한 확정 단위; 구판 재수신 효과 0 |
+| 최초/보완 평가 | 대상·단계·목적; 보완은 원 평가 + 승인된 근거 집합 | 단순 재시작/정책 전환으로 새 최초 생성 금지; 중복 보완 요청 재사용 |
+| 개별 Rule 결과 | 평가·유효 논리 Rule | 독립 Rule 각각 보존. 판본 혼용 금지 |
+| 중요 변경/감사 | 승인 대상·기대 판본·현재 권한 + 변경 사실·필수 감사 | 감사 실패 시 적용하지 않음; 외부 접수 불명은 대사 |
+| 외부 논리 요청 | 서비스·목적·승인 근거·논리 요청 참조 | 시도별 결과는 별도; 접수 불명에서 자동 재송신 금지 |
+
+**물리 제약 후보**: 유효 기여 등 동일성을 보장해야 하는 키는 적격성이 입증된 값만 유일성 제약에 사용한다. 유일성 구성 요소의 NULL 허용 여부와 비교/정규화·문자 비교 방식은 원천 계약에 맞춰 확인한다. 내부 PK만으로 서비스 격리를 보장하지 않는다. 하위 조회·조인·갱신에도 환경·서비스 귀속 검증을 포함한다. 금액은 정확한 십진 값과 업무 의미·통화를 함께 보존하고 합계 최대 범위·오버플로·정정 부호는 원천/지표 계약에서 확정한다. 시간은 발생/수신/적용 시각과 시간대·정밀도를 명시해 경계 의미가 변하지 않게 한다. 인덱스는 기존 §3·8의 접근 패턴(범위 조회, 미완료 탐색, 기간 집계, 참조 대사)에서 실행계획으로 검증하며 사전 과다 생성하지 않는다.
+
+**평가 일관성 후보 비교**:
+
+| 안 | 장점 | 제한 |
+|---|---|---|
+| 짧은 일관 읽기 + 필요한 최소 적격 기여 판본·정책/목록/연산 판본 및 완전성 근거를 평가 시작과 함께 확정 | 재시작과 검산 근거가 명시적 | 참조 저장량, 동일 읽기 범위의 실제 DB 동작 검증 필요 |
+| 확정된 자료 이력 및 검증된 논리 경계로 재구성 | 참조 복제 감소 가능 | 뒤늦게 확정된 낮은 번호와 정정까지 정확히 재구성해야 함 |
+| 평가 전체를 장기 트랜잭션에 묶기 | 구현이 단순해 보임 | 잠금·동시 유입·중단·복구에 부담; 외부 호출 금지, 우선안 아님 |
+
+첫 안을 비교 기준으로 사용하되 모든 평가에 전체 원문이나 모든 집계 참조를 복제하지 않는다. 단순 최대 번호/수신 시각만으로 집합을 재현할 수 없으면 명시적 최소 참조를 사용한다. 대상 자료가 적법하게 파기됐을 때에는 원 결과와 재계산 한계를 분리한다. G3-B03은 실제 격리·트랜잭션 관리자·저장 제약·작업 소유권이 결정되고 G4 반례의 기대값을 승인받기 전 미해소다. 실제 DB 저장·경합 시험은 G4에서 시행한다.

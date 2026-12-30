@@ -1,4 +1,4 @@
-# Kotlin·jOOQ·MariaDB·Spring Batch 선택
+# Kotlin·Spring Boot·jOOQ·MariaDB·Spring Batch 방향
 
 [전체 목차](../../04-design/g3/README.md) · 2026-12-28 · 사용자 지정 방향 · 개별 버전 검증 전
 
@@ -8,7 +8,7 @@
 
 ## 방향
 
-애플리케이션은 Kotlin, 업무 SQL은 jOOQ, 독립 저장 범위는 MariaDB, 파일 수집·대사·복구는 Spring Batch를 사용한다. 최신 정식판을 우선 검토하되 지원 범위가 다른 버전을 별도로 검증한다.
+애플리케이션은 Kotlin과 Spring Boot, 업무 SQL은 jOOQ, 독립 저장 범위는 MariaDB, 파일 수집·대사·복구는 Spring Batch를 사용한다. 최신 정식판을 우선 검토하되 지원 범위가 다른 버전을 별도로 검증한다.
 
 ## 검토한 대안
 
@@ -27,3 +27,5 @@
 ## 설계 근거
 
 [기술과 버전 후보](../../04-design/g3/technology.md) · [선택 기술 기반 상세 설계](../../04-design/g3/kotlin-design.md)
+
+2026-12-30 보완 검토: [기술 후보 §5](../../04-design/g3/technology.md)의 보안 패치/KGP 호환성·LTS 비교를 참조한다. 제품 버전과 실행 조합은 미승인이다. 사용자 지정 Spring Boot 방향은 기존 기술 방향의 명시 보완이며 새로운 결정이 아니다.

@@ -103,3 +103,7 @@
 [개발 절차](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/00-project/development-process.md) · [로드맵](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/00-project/roadmap.md) · [결정대장](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/06-decisions/decision-log.md) · [사건 정책](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/event-policy.md) · [대응 정책](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/03-policy/response-policy.md) · [화면 설계](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/04-design/ui/screen-design.md) · [화면 검증](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/04-design/ui/ui-verification.md)
 
 문서의 최신 위치는 [전체 목차](README.md)에서 확인한다.
+
+## 7. 독립 재검토 지적 보완 이력 (2026-12-30)
+
+검토 기준 ecf22693b7732b0d86c382da2fea495c776a0377. 사용자 요청으로 G3 차단 6·중요 8·일반 3·개선 3건의 보완안을 해당 기존 설계 문서에 작성했다. 상세 조치/상태/결정 및 종료 기준은 [precheck §7](precheck.md)을 단일 현황 기준으로 한다. 차단 6건은 미해소이며 나머지도 변경분 독립 재검토 대기다. 신규 업무 정책·기술 버전·구현·운영 승인 없음. 이전 §1~6은 작성 당시의 자체 검토 이력이다.

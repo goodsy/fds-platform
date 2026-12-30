@@ -282,3 +282,9 @@ flowchart TD
 - [Gradle 프로젝트 의존성](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Spring Modulith 패키지 판별](https://docs.spring.io/spring-modulith/reference/fundamentals.html) · [모듈 검증](https://docs.spring.io/spring-modulith/reference/verification.html) · [ArchUnit 빈 검사 대상](https://www.archunit.org/userguide/html/000_Index.html#_fail_rules_on_empty_should)
 
 **자체 점검 범위**　문서에 제시한 참조 허용표의 노드·순환 여부, 기존 24개 ID와 도메인 수, 문서 내부 링크를 확인했다. 실제 코드의 의존성 검사, G3 독립 설계 검토, 장애·성능 시험과 사용자 승인 결과는 포함하지 않는다.
+
+## 9. 독립 재검토 보완 — G3-I01 / G3-R01 (2026-12-30, 미승인)
+
+기존 28개 허용 참조 표는 상한이며 전부 구현할 목록이 아니다. 단일 Gradle 모듈·업무별 공개 루트라는 비교안은 유지한다. 변경 범위별 실제 참조만 허용하고 나머지는 닫는 안이다. 예: 첫 카드 수신 슬라이스는 제공자·서비스 확인 → event 수신 → detection 기여·평가 → risk 종합 및 최소 운영 현황까지 필요한 공개 동작만 연결한다. 조사 및 대응은 기존 승인 범위와 합성 검증을 유지하며 자동 생성하거나 실제 조치를 호출하지 않는다.
+
+정적 검사 후보는 Spring Modulith 또는 ArchUnit 중 필요한 검사를 최소 구성한다. 정상 공개 참조와 타 영역 internal/generated 직접 참조, 순환, 운영/조립부의 원 상태 직접 변경 위반을 합성 검사한다. 검사 대상이 0개인 성공은 인정하지 않는다. 실제 인가는 별도 통합 검증이다. 카드 첫 원천을 우선하되 관리자·지급대행의 P0 합성 검증을 제외하지 않는다. 경계 강제가 어려울 때만 멀티모듈/프로세스 분리를 재검토한다.

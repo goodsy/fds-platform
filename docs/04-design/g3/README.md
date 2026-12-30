@@ -1,10 +1,10 @@
 # FDS G3 설계 문서
 
-**2026-12-28 · 검토본**　[GitHub 기준 커밋](https://github.com/goodsy/fds-platform/commit/5d83bec5b7744170dda8f28c7b588cffe064e215) · 기존 통합 검토본 v0.8 기준
+**2026-12-30 · 독립 재검토 지적 보완안(미승인)**　[독립 검토 기준 커밋](https://github.com/goodsy/fds-platform/commit/ecf22693b7732b0d86c382da2fea495c776a0377) · 초안 작성 이력 5d83bec5
 
-G0·G1 v1.1은 승인됐다. G2 최종 승인과 화면·비화면 입출력 대조, 별도 독립 설계 검토 및 G3 승인은 남아 있다. 구현·운영은 미승인이다.
+G0·G1 v1.1은 승인됐다. G2 최종 승인과 화면·비화면 입출력 대조, 1차 독립 검토 지적 20건에 대한 보완안 작성 후 변경분 독립 검토 및 G3 승인은 남아 있다. 구현·운영은 미승인이다.
 
-사용자 지정 기술 방향은 Kotlin, jOOQ, MariaDB, Spring Batch다. [기술 방향 ADR](../../06-decisions/adr/technology-direction.md)을 우선하며 버전과 배포 구성은 검증 후 결정한다.
+사용자 지정 기술 방향은 Kotlin, Spring Boot, jOOQ, MariaDB, Spring Batch다. [기술 방향 ADR](../../06-decisions/adr/technology-direction.md)을 우선하며 버전과 배포 구성은 검증 후 결정한다.
 
 ## 먼저 읽을 문서
 
@@ -32,7 +32,7 @@ G0·G1 v1.1은 승인됐다. G2 최종 승인과 화면·비화면 입출력 대
 
 ## 기술 의사결정 기록
 
-- [Kotlin·jOOQ·MariaDB·Spring Batch 선택](../../06-decisions/adr/technology-direction.md)
+- [Kotlin·Spring Boot·jOOQ·MariaDB·Spring Batch 방향](../../06-decisions/adr/technology-direction.md)
 - [단일 모듈과 업무 경계 검증](../../06-decisions/adr/module-boundaries.md)
 - [수신·평가·복구의 확정 경계](../../06-decisions/adr/recovery-boundaries.md)
 
@@ -47,3 +47,5 @@ G0·G1 v1.1은 승인됐다. G2 최종 승인과 화면·비화면 입출력 대
 ## 읽을 때 주의할 점
 
 기술 조합은 사용자 지정 방향을 우선한다. 개별 제품 버전은 검증 후 정한다. 과거 검토서에 나오는 파일명과 이전 추천은 작성 당시의 기록이다. 기준선과 다르면 [승인 전 확인 목록](precheck.md)과 원문을 먼저 대조한다.
+
+현재 조치 추적 기준: [승인 전 확인 목록 §7](precheck.md). 기존 BD/IR 24건 별도 유지, G3 차단 6건은 모두 미해소이며 중요·일반·권고는 문서 보완 후 재검토 대기다.

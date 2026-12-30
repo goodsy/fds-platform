@@ -106,3 +106,18 @@ AI는 누락된 확인 항목과 문구 초안만 제안한다. 재처리·재�
 **인계**　BD/IR 24건과 G3 계약 검증, G4 전체 회귀, 실제 처리 전 및 G6 보호·운영 검증을 유지한다. G2 최종 대조, 별도 독립 검토와 G3 승인은 미완료다. 이번 문서 작성으로 지침·ADR·승인 상태가 변경되지 않았다.
 
 [기능 대장](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/docs/00-project/features.md) · [설계 기준](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/.claude/rules/architecture.md) · [구현 기준](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/.claude/rules/development.md) · [검증 기준](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/.claude/rules/testing.md) · [보호 기준](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/.claude/rules/security.md) · [문서 기준](https://github.com/goodsy/fds-platform/blob/5d83bec5b7744170dda8f28c7b588cffe064e215/.claude/rules/documentation.md)
+
+## 7. 독립 재검토 보완 — G3-I08 / G3-R03 (2026-12-30, 미승인)
+
+기존 AI 지침·승인 Gate를 재사용하고 별도 AI 운영 시스템을 만들지 않는다. 구현 승인 뒤 CI 후보는 아래 단계로 구성한다.
+
+| 검사 | 실행 증거/차단 |
+|---|---|
+| 승인·범위 | 기준 커밋, 승인 ID, 변경 경로, 미결 계약의 구현 여부; 승인 밖 변경 분리 |
+| 공급망 | Wrapper 배포본 검증, 신뢰 저장소·잠금/검증 메타데이터, 직접·전이 의존성 취약점·라이선스 검토, 비밀 탐지; 예외는 사유·승인·기한 |
+| 빌드/구조 | 깨끗한 환경의 스키마 적용·jOOQ 재생성·컴파일, 모듈 위반 반례와 실제 검사 대상 확인 |
+| 업무/저장 | 별도 계산한 합성 기대값, API/DB/Batch 통합 시험, 권한·감사·장애 검증 및 기존 UC/CR-T/CR-SEC 연결 |
+| 검토 | 작성자와 다른 관점에서 diff 및 실패 반례·미실행 확인; AI 생성 테스트 자체를 독립 증거로 간주하지 않음 |
+| 최종 회귀 | 확정된 변경 버전에서 전체 검증, 명령·환경·결과·실패·미실행 근거 등록 |
+
+실제 CI 도구 및 버전은 미정이다. 폐쇄/운영 환경에서 AI 없이도 동일 검증을 재수행할 수 있도록 합성 데이터와 명령 중심으로 구성한다. AI에 실제 고객·카드·비밀·원문 운영 로그를 보내지 않는다. 코드·CI·실행 시험은 이번 변경 대상이 아니다.
