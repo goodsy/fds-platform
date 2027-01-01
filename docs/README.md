@@ -17,7 +17,7 @@
 | 탐지·대응·운영 정책 | [event-policy](03-policy/event-policy.md), [detection-policy](03-policy/detection-policy.md), [risk-policy](03-policy/risk-policy.md), [response-policy](03-policy/response-policy.md), [exception-policy](03-policy/exception-policy.md), [investigation-policy](03-policy/investigation-policy.md), [audit-policy](03-policy/audit-policy.md) | G1 v1.1 통합 승인 · 운영값/기술 계약 미승인 |
 | G3 시스템 설계 | [전체 목차](04-design/g3/README.md), [기술 방향 ADR](06-decisions/adr/technology-direction.md) | 합성 MVP 설계 승인 · 실제 PG 연동 전 추가 근거 6건 유지 |
 | UI·API·DB·연동 설계 | [화면 설계 입력](04-design/ui/screen-design.md), [Mock 검증 계획](04-design/ui/ui-verification.md) | 보안 UX 및 G2-D01~07 승인 · [Mock v0.8.2](04-design/ui/mock/FDS_G2_Mock_v0.8.2.html) 핵심 화면 승인 · [재검토 결과](04-design/ui/review-v0.8.md) · 모의 DOM 28개 회귀/12개 추가 그룹 통과, 27개 개별 18/9/0·[G3 인계](00-project/roadmap.md) 정리 · [최종 승인 검토 및 잔여 인계](04-design/ui/ui-verification.md#09--v082-최종-승인-검토-및-g3g4g6-인계-2027-01-01) · G2 핵심 화면 승인(A안), 잔여 검증 유지 · G3 합성 범위 승인 |
-| 검증 | 05-verification/ | 미착수 |
+| 검증 | [G4 테스트 설계](05-verification/test-strategy.md) | 합성 MVP 초안 · 미실행 |
 | 결정사항 | [decision-log](06-decisions/decision-log.md) | G0 v1.1 승인(D-01, D-02, D-07, D-09, D-21, D-23 및 MVP 범위/유형, CR-D01~08) · G1 세부 23/23 승인(D-03~06, D-07 상세, D-08, D-10, D-12~20, D-24~30) 및 CR-G1-01~10 · RV-01~09, CR-RV-01~10, BD/IR 24건 통합 · G1 v1.1 전체 승인; D-11 실제 강제 기간/해제 후속 범위, D-22 공동룰 원문/적용성 미확인 |
 | 운영 | 07-operations/ | 미착수 |
 

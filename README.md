@@ -31,7 +31,7 @@
 | docs/02-business | 요구사항, 용어, 업무·도메인 |
 | docs/03-policy | 탐지·위험 판단·대응 정책 |
 | docs/04-design | UI, API, DB, 아키텍처, 연동 |
-| docs/05-verification (예정) | 테스트 전략 및 검증 결과 |
+| [docs/05-verification](docs/05-verification/test-strategy.md) | 테스트 전략 및 검증 결과 |
 | docs/06-decisions | 업무 결정 및 기술 ADR |
 | docs/07-operations (예정) | 배포, 모니터링, 장애 대응 |
 
