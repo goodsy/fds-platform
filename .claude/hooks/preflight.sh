@@ -22,8 +22,9 @@ add_block() { blocking="${blocking}- $1
 add_note() { notes="${notes}- $1
 "; }
 
-changed=$( { git diff --name-only HEAD 2>/dev/null; git ls-files --others --exclude-standard; } | sort -u)
-untracked=$(git ls-files --others --exclude-standard)
+# 한글 경로가 "\355…"로 따옴표 처리되지 않도록 quotePath를 끈다.
+changed=$( { git -c core.quotePath=false diff --name-only HEAD 2>/dev/null; git -c core.quotePath=false ls-files --others --exclude-standard; } | sort -u)
+untracked=$(git -c core.quotePath=false ls-files --others --exclude-standard)
 
 # 1. 공백·충돌 표식
 if ! out=$(git diff HEAD --check 2>&1); then
@@ -84,6 +85,12 @@ if [ "$mode" = report ]; then
   [ -z "$blocking" ] && echo "차단 항목 없음"
   [ -z "$blocking" ]
   exit $?
+fi
+
+if ! command -v jq >/dev/null 2>&1; then
+  # jq 없이 고정 문구로 ENVIRONMENT_ERROR를 알린다(세부 내용은 --report로 확인).
+  printf '%s\n' '{"systemMessage":"ENVIRONMENT_ERROR: jq가 없어 preflight 결과를 출력하지 못했다. .claude/hooks/preflight.sh --report로 확인한다"}'
+  exit 0
 fi
 
 active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)

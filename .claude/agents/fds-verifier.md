@@ -11,7 +11,7 @@ tools: Read, Glob, Grep, Bash
 현재 단계(애플리케이션 구현 전)에서 실행할 수 있는 검증 예시: `git diff --check`, `jq empty .claude/settings.json`, `bash -n .claude/hooks/*.sh`, `.claude/hooks/preflight.sh --report`, 문서 링크·ID 확인. Gradle·애플리케이션 시험은 구현 승인과 명령 확정 뒤에만 실행한다.
 
 - 실행 전후 `git rev-parse HEAD`와 `git status --porcelain`을 기록한다. 둘이 다르면 그 결과는 증거가 아니다.
-- 통과가 아닌 것: 실패, 0건, 미실행, skip, 보고서 없음, 오래되거나 캐시에서 복원한 보고서, timeout, 검사 대상 0개, 전후 상태 불일치.
+- 통과가 아닌 것: `.claude/rules/testing.md`의 목록에 더해, 실행 확인 시 오래되거나 캐시에서 복원한 보고서, timeout, 전후 상태 불일치.
 - 도구 없음·환경 미기동 등은 `ENVIRONMENT_ERROR`로 따로 보고한다.
 - 실패를 고치거나 기대값·시험·설정을 바꾸지 않는다. 운영 DB·키·endpoint, 실제 PG, 비밀은 사용하지 않는다.
 

@@ -26,9 +26,9 @@
 | 스킬 | `writing-for-agents` | 지침·스킬·agent 문서 작성 |
 | agent | `fds-reviewer` | 읽기 전용 독립 검토 |
 | agent | `fds-verifier` | 지정 검증 명령 실행·증거 확인, 파일 수정 없음 |
-| hook | `.claude/hooks/guard.sh` | git push·reset --hard·clean -fd·위험한 rm -rf 거부, 운영 DB·endpoint·비밀 접근은 확인 요구 |
+| hook | `.claude/hooks/guard.sh` | git push·reset --hard·clean -fd·위험한 재귀 삭제·`gh pr merge` 거부, 운영 DB·endpoint·비밀 접근·gh 쓰기는 확인 요구. 문자열 패턴 기반이라 alias·스크립트 안 명령은 못 보고, 따옴표 안 문자열은 안전 쪽으로 오탐한다 |
 | hook | `.claude/hooks/preflight.sh` | 종료 전 문서·Git 상태 점검(`--report`로 수동 실행). Gradle·시험은 실행하지 않음 |
 
 구현 승인 전 보류: 구현 agent, Gradle·시험을 실행하는 Stop hook, 소스 기반 자동 품질 Gate, 의존성 변경. 구현 승인 후 해당 Gate에서 추가한다. push와 병합은 사용자가 직접 한다.
 
-참고 출처(2027-01-01 확인, 규칙 원천이 아닌 참고): pg-lab `github.com/soomin81/pg-lab` 019ed9c4 — 일하는 원칙, `tdd`·`handoff`·`writing-for-agents`·두 축 검토를 FDS에 맞게 고쳐 씀(MIT, [고지](.claude/skills/LICENSE-mattpocock-skills)). 경로별 규칙은 pg-lab 자체 규칙의 관점만 참고해 FDS 설계 기준으로 새로 씀. PayCore — 검증 판정 구분·역할 분리·안전 규칙의 방식만 참고했고 실제 실행 여부는 확인하지 않았다. 두 프로젝트의 기술 스택·모듈 규칙, 구현 agent, 도메인별 조사 순서는 가져오지 않았다.
+참고 출처(2027-01-01 확인, 규칙 원천이 아닌 참고): pg-lab `github.com/soomin81/pg-lab` 019ed9c4 — `tdd`·`handoff`·`writing-for-agents`·두 축 검토는 pg-lab에 포함된 Matt Pocock skills를 FDS에 맞게 고쳐 썼고, MIT 고지는 이 네 가지에만 적용된다([고지](.claude/skills/LICENSE-mattpocock-skills)). 일하는 원칙과 경로별 규칙은 pg-lab 자체 내용의 관점만 참고해 FDS 설계 기준으로 새로 썼다. PayCore — 검증 판정 구분·역할 분리·안전 규칙의 방식만 참고했고 실제 실행 여부는 확인하지 않았다. 두 프로젝트의 기술 스택·모듈 규칙, 구현 agent, 도메인별 조사 순서는 가져오지 않았다.
