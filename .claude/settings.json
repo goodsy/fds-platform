@@ -10,7 +10,9 @@
       "Bash(git clean -fd)",
       "Bash(git clean -fd:*)",
       "Bash(git clean -df)",
-      "Bash(git clean -df:*)"
+      "Bash(git clean -df:*)",
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge:*)"
     ]
   },
   "hooks": {

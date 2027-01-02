@@ -26,7 +26,7 @@
 | 스킬 | `writing-for-agents` | 지침·스킬·agent 문서 작성 |
 | agent | `fds-reviewer` | 읽기 전용 독립 검토 |
 | agent | `fds-verifier` | 지정 검증 명령 실행·증거 확인, 파일 수정 없음 |
-| hook | `.claude/hooks/guard.sh` | git push·reset --hard·clean -fd·위험한 재귀 삭제·`gh pr merge` 거부, 운영 DB·endpoint·비밀 접근·gh 쓰기는 확인 요구. 문자열 패턴 기반이라 alias·스크립트 안 명령은 못 보고, 따옴표 안 문자열은 안전 쪽으로 오탐한다 |
+| hook | `.claude/hooks/guard.sh` | git push·reset --hard·clean -fd·위험한 재귀 삭제·`gh pr merge` 거부, 운영 DB·endpoint·비밀 접근·gh 쓰기, 작업을 버리는 git 작업(checkout --·restore·branch -D·stash drop 등), 정밀 판정 밖의 push·재귀 삭제 문자열은 확인 요구. 문자열 패턴 기반 보조 장치이며 알려진 한계는 guard.sh 머리말에 있다 |
 | hook | `.claude/hooks/preflight.sh` | 종료 전 문서·Git 상태 점검(`--report`로 수동 실행). Gradle·시험은 실행하지 않음 |
 
 구현 승인 전 보류: 구현 agent, Gradle·시험을 실행하는 Stop hook, 소스 기반 자동 품질 Gate, 의존성 변경. 구현 승인 후 해당 Gate에서 추가한다. push와 병합은 사용자가 직접 한다.

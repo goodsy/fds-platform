@@ -22,9 +22,10 @@ add_block() { blocking="${blocking}- $1
 add_note() { notes="${notes}- $1
 "; }
 
-# 한글 경로가 "\355…"로 따옴표 처리되지 않도록 quotePath를 끈다.
-changed=$( { git -c core.quotePath=false diff --name-only HEAD 2>/dev/null; git -c core.quotePath=false ls-files --others --exclude-standard; } | sort -u)
-untracked=$(git -c core.quotePath=false ls-files --others --exclude-standard)
+# 한글·따옴표·역슬래시 경로가 C 문자열로 바뀌지 않도록 -z 출력을 줄 단위로 바꾼다.
+# 파일 이름에 줄바꿈이 든 경우는 두 줄로 나뉜다(알려진 한계).
+changed=$( { git diff --name-only -z HEAD 2>/dev/null; git ls-files -z --others --exclude-standard; } | tr '\0' '\n' | sort -u)
+untracked=$(git ls-files -z --others --exclude-standard | tr '\0' '\n')
 
 # 1. 공백·충돌 표식
 if ! out=$(git diff HEAD --check 2>&1); then
@@ -87,19 +88,39 @@ if [ "$mode" = report ]; then
   exit $?
 fi
 
-if ! command -v jq >/dev/null 2>&1; then
-  # jq 없이 고정 문구로 ENVIRONMENT_ERROR를 알린다(세부 내용은 --report로 확인).
-  printf '%s\n' '{"systemMessage":"ENVIRONMENT_ERROR: jq가 없어 preflight 결과를 출력하지 못했다. .claude/hooks/preflight.sh --report로 확인한다"}'
-  exit 0
-fi
+# jq가 있으면 jq로 JSON을 만든다. 없을 때만 직접 이스케이프하며,
+# 그 경우 줄바꿈 밖의 제어 문자는 지운다(잘못된 UTF-8은 그대로 남을 수 있다).
+emit() {
+  if [ "$has_jq" = yes ]; then
+    jq -cn --arg k "$1" --arg v "$2" '{($k): $v}'
+  else
+    v=$(printf '%s' "$2" | LC_ALL=C tr -d '\000-\011\013-\037\177' | LC_ALL=C awk 'BEGIN { ORS = "" } { gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); if (NR > 1) print "\\n"; print }')
+    printf '{"%s":"%s"}\n' "$1" "$v"
+  fi
+}
 
-active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
+has_jq=no
+if command -v jq >/dev/null 2>&1; then
+  has_jq=yes
+  active=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
+else
+  # ENVIRONMENT_ERROR: jq가 없으면 반복 여부를 문자열로 판정하고, 알림에 환경 오류를 함께 적는다.
+  notes="${notes}- ENVIRONMENT_ERROR: jq가 없어 입력 해석과 JSON 문법 검사를 하지 못했다
+"
+  active=false
+  printf '%s' "$input" | grep -Eq '"stop_hook_active"[[:space:]]*:[[:space:]]*true' && active=true
+fi
 if [ -n "$blocking" ] && [ "$active" != "true" ]; then
-  jq -n --arg r "$summary
+  reason="$summary
 종료 전 확인이 필요한 항목:
-${blocking}${notes}수정하거나, 의도된 변경이면 사용자에게 사유를 보고한다." '{decision: "block", reason: $r}'
+${blocking}${notes}수정하거나, 의도된 변경이면 사용자에게 사유를 보고한다."
+  if [ "$has_jq" = yes ]; then
+    jq -cn --arg r "$reason" '{decision: "block", reason: $r}'
+  else
+    emit reason "$reason" | sed 's/^{/{"decision":"block",/'
+  fi
 elif [ -n "$blocking$notes" ]; then
-  jq -n --arg m "$summary
-${blocking}${notes}" '{systemMessage: $m}'
+  emit systemMessage "$summary
+${blocking}${notes}"
 fi
 exit 0
